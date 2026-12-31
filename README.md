@@ -75,5 +75,5 @@ The main purpose of this repository is to strengthen my Python programming funda
 I continuously work on improving my programming skills by learning new concepts, developing projects, identifying mistakes, and implementing better solutions.
 
 ## Author
-Python Programming Learner
+G.HARSA VAISHNAVI - Python Programming Learner
 
