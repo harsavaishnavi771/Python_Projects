@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicSnap | Public Issue Tracker</title>
+    <link rel="stylesheet" href="report.css">
+    <script src="report.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <a class="logo" href="#">Civic<span>report</span></a>
+        <span class="nav-label">Smart Public Issue Tracker</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">YOUR COMMUNITY, YOUR VOICE</p>
+            <h1>Spot it. Report it. <span>Improve it.</span></h1>
+            <p>Report public problems, track their progress, and help make your
+               neighbourhood better.</p>
+        </section>
+
+        <section class="dashboard">
+            <div class="stat-card">
+                <p>Total Issues</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Pending</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>High Priority</p>
+                <h2 id="highCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Resolved</p>
+                <h2 id="resolvedCount">0</h2>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel">
+                <div class="section-heading">
+                    <h2>Report an Issue</h2>
+                    <p>Tell us what needs fixing.</p>
+                </div>
+
+                <form id="issueForm">
+                    <label for="issueName">Issue title</label>
+                    <input
+                        type="text"
+                        id="issueName"
+                        placeholder="e.g. Broken streetlight"
+                        required
+                    >
+
+                    <label for="location">Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="e.g. Main Road, Mayiladuthurai"
+                        required
+                    >
+
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option>Road Damage</option>
+                        <option>Streetlight</option>
+                        <option>Waste Management</option>
+                        <option>Water Problem</option>
+                        <option>Drainage</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label for="severity">Problem severity</label>
+                    <select id="severity" required>
+                        <option value="">Select severity</option>
+                        <option value="1">Low</option>
+                        <option value="2">Medium</option>
+                        <option value="3">High</option>
+                    </select>
+
+                    <label for="safetyRisk">Does it create a safety risk?</label>
+                    <select id="safetyRisk" required>
+                        <option value="">Select an answer</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+
+                    <button type="submit" class="primary-btn">
+                        + Submit Report
+                    </button>
+
+                    <p id="formMessage" class="form-message" role="status"></p>
+                </form>
+            </div>
+
+            <div class="panel issues-panel">
+                <div class="section-heading">
+                    <h2>Community Issues</h2>
+                    <p>View and track reported problems.</p>
+                </div>
+
+                <div class="filter-row">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search issue or location..."
+                    >
+
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="All">All statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+
+                <div id="issueList" class="issue-list"></div>
+                <p id="emptyMessage" class="empty-message">
+                    No matching issues found.
+                </p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>CivicSnap — Small reports. Better communities.</p>
+        </footer>
+
+    </main>
+</body>
+</html>
